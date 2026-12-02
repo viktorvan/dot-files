@@ -98,5 +98,6 @@
   "animations": true,
   "prompt": {
     "paste": "full"
-  }
+  },
+  "plugins": ["./herdr-opencode", "./herdr-subagent-panes"]
 }

@@ -7,6 +7,11 @@ Before creating, moving, or removing a worktree, MUST load the `worktrees` skill
 - If `oc` is unavailable, report the blocker. Do not bypass it.
 - This requirement does not apply to native subagent tool calls.
 
+## Agent plans and notes
+
+- Store agent plans, handoffs, and working notes in `~/.local/share/agent-plans/<repo>/`. Never commit them to a repository.
+- Add an ADR to a repository only when the user asks for one.
+
 ## Ways of working
 
 These rules apply to tasks you do for the user. Repository rules, explicit user instructions, and permission settings win over them. They give you no new permissions. When you are a subagent, report your choices and questions to the parent agent.

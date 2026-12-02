@@ -35,7 +35,7 @@ vim.g.omni_sql_no_default_maps = 1
 local osc52 = require("vim.ui.clipboard.osc52")
 
 local function paste(reg)
-  if vim.env.HERDR_ENV == "1" then
+  if vim.env.HERDR_ENV == "1" or vim.env.REX_BLOCK then
     return function()
       return { vim.fn.getreg('"', 1, true), vim.fn.getregtype('"') }
     end
@@ -45,7 +45,7 @@ local function paste(reg)
 end
 
 -- Copy from remote sessions to the local terminal clipboard via OSC52.
--- Herdr paste uses the unnamed register because remote OSC52 reads time out.
+-- Herdr and Rex paste use the unnamed register because remote OSC52 reads time out.
 vim.g.clipboard = {
   name = "OSC 52",
   copy = {

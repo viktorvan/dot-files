@@ -33,9 +33,30 @@ Use Worktrunk (`wt`) for worktree operations and path selection. If it fails, st
    ```
    If the new session starts a task, give it a handoff prompt with the task.
    Do not move the current session with `session_move` unless the user asks for it. A shell directory change does not move the session.
-6. Report the branch, checkout path, and Herdr workspace ID.
+6. Verify that the session started, then give it a unique name. The name follows the agent if the pane moves. A pane ID does not.
+   ```sh
+   herdr agent wait '<root-pane-id>' --until working --timeout 60000
+   herdr agent rename '<root-pane-id>' '<agent-name>'
+   ```
+   Names must match `[a-z][a-z0-9_-]{0,31}`. The wait returns `agent_not_found` until Herdr detects OpenCode in the pane. If it does, wait 5 seconds and retry, for a maximum of 60 seconds. For other failures, stop and report the problem.
+7. Report the branch, checkout path, Herdr workspace ID, and agent name.
 
 Do not report completion until the checkout is open in Herdr and, if work continues there, an OpenCode session runs in the checkout's root pane.
+
+## Monitor a delegated session
+
+Use this section only when the current session must know when the new session finishes.
+
+1. Run this as a background shell command with a long timeout. The shell tool notifies you when it returns:
+   ```sh
+   herdr agent wait '<agent-name>' --until idle --until done --until blocked
+   ```
+2. When notified, read the result with `herdr agent read '<agent-name>' --lines 80`. For the full conversation, get the session ID from `agent_session.value` in `herdr agent get '<agent-name>'`, then read the session with `opencode api`.
+3. Interpret the state:
+   - `blocked`: the agent waits for a permission or a question answer.
+   - `idle` or `done`: the agent finished, or it asks a question in plain text. Always read the output to know which.
+4. If the agent asks a question, answer it with `herdr agent prompt` when you can. Otherwise, ask the user.
+5. If the agent is not finished, start a new wait.
 
 ## Move or remove
 

@@ -121,6 +121,18 @@
         "environment": {
           "ES_URL": "https://app-logs-elk-dev.es.westus2.azure.elastic-cloud.com:9243"
         }
+      },
+      "logistics-local": {
+        "disabled": true,
+        "type": "remote",
+        "url": "https://localhost:7240/mcp",
+        "oauth": false
+      },
+      "patient-local": {
+        "disabled": true,
+        "type": "remote",
+        "url": "https://localhost:7023/mcp",
+        "oauth": false
       }
 {{- /* browse is installed per machine. Add it only where the binary exists. */}}
 {{- $browse := joinPath .chezmoi.homeDir ".local/bin/browse" }}
