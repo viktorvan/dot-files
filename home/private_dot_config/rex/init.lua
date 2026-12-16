@@ -18,6 +18,3 @@ rex.set("resume.trust.opencode", {
     ["--prompt"] = { "drop", values = 1 },
   },
 })
-
--- Fix low-contrast inline code pills in light themes (Catppuccin Latte)
-rex.set("theme.minimum_contrast", 4.5)
