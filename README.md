@@ -11,7 +11,7 @@ Personal configuration for macOS and the Linux development VM, managed with chez
 5. Open a new terminal. The first shell installs the Zim modules.
 6. Run `brew trust --taps anomalyco/tap felixkratz/formulae jackielii/tap nikitabobko/tap`.
 7. Run `brew bundle --global`.
-8. Install Herdr, Karabiner-Elements, Berkeley Mono, and the SketchyBar app font manually.
+8. Install Karabiner-Elements, Berkeley Mono, and the SketchyBar app font manually.
 9. Run `~/developer/utils/check-mac-setup.sh`. It reports missing items and changes nothing.
 
 ## Daily use

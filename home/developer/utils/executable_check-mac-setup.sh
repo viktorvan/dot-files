@@ -74,7 +74,6 @@ else
 fi
 
 section 'Manual installs'
-if command -v herdr > /dev/null; then ok 'herdr'; else fail 'herdr is not installed'; fi
 if [[ -d /Applications/Karabiner-Elements.app ]]; then
   ok 'Karabiner-Elements'
 else
@@ -111,9 +110,6 @@ if [[ -f $HOME/.Brewfile ]]; then
   while IFS= read -r cask; do
     print_version "$cask" "$casks"
   done < <(brew bundle list --global --cask 2> /dev/null)
-fi
-if command -v herdr > /dev/null; then
-  printf '  %-34s %s\n' herdr "$(herdr --version | awk '{print $NF}')"
 fi
 
 printf '\n'

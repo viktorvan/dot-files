@@ -4,7 +4,7 @@ export EDITOR=nvim
 export VISUAL=nvim
 
 if [[ "$OSTYPE" == linux* ]]; then
-  # Executables needed by non-interactive SSH sessions and Herdr
+  # Executables needed by non-interactive SSH sessions
   export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
   . "$HOME/.cargo/env"
 fi

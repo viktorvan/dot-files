@@ -33,7 +33,7 @@ cursor-text = "#eff1f5"
 mouse-hide-while-typing = true
 
 
-# Send Alt-style input for Colemak navigation and the Herdr btop shortcut.
+# Send Alt-style input for Colemak navigation and the Rex btop shortcut.
 macos-option-as-alt = false
 
 keybind = alt+m=esc:m

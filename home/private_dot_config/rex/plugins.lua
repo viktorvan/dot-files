@@ -74,7 +74,7 @@ load("rex-thumbs", function()
     alphabet = "arstneiodhwfpluyqzxcvbkmgj",
     -- Redraw the pane with its own colors; only matches and hints change.
     original_colors = true,
-    -- Catppuccin Latte, as in the Herdr tiny-fingers config. text is used
+    -- Catppuccin Latte. text is used
     -- only when the original colors can't be read.
     colors = {
       text = "#6c6f85",    -- Subtext 0: other text stays readable

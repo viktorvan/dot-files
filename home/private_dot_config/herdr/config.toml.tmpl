@@ -1,5 +1,0 @@
-{{ if eq .chezmoi.os "darwin" -}}
-{{ template "herdr/darwin.toml.tmpl" . -}}
-{{ else -}}
-{{ template "herdr/linux.toml.tmpl" . -}}
-{{ end -}}

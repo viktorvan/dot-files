@@ -85,14 +85,13 @@ class SourceTests(unittest.TestCase):
                 self.assertEqual((home / ".config").stat().st_mode & 0o777, 0o700)
                 self.assertEqual((home / ".config/gh").stat().st_mode & 0o777, 0o700)
                 options = (home / ".config/nvim/lua/config/options.lua").read_text()
-                herdr = tomllib.loads((home / ".config/herdr/config.toml").read_text())
                 agents = home / ".config/opencode/agents"
                 self.assertEqual({path.stem for path in agents.glob("*.md")}, {"captain", "pilot", "xo"})
                 self.assertFalse((home / ".config/opencode/tui.json").exists())
                 self.assertTrue((home / ".config/opencode/commands/quick-fix.md").is_file())
                 for skill in ("plot-trajectory", "schedule-burn", "test-audit"):
                     self.assertTrue((home / ".config/opencode/skills" / skill / "SKILL.md").is_file())
-                self.assertTrue(os.access(home / ".config/herdr/navigate.sh", os.X_OK))
+                self.assertFalse((home / ".config/herdr").exists())
                 self.assertFalse((home / ".tmux.conf").exists())
                 self.assertFalse((home / ".config/nvim/lua/plugins/vim-tmux-navigator.lua").exists())
                 self.assertFalse((home / ".config/nvim/lua/config/herdr_navigation.lua").exists())
@@ -106,8 +105,6 @@ class SourceTests(unittest.TestCase):
                     self.assertFalse((home / ".config/orbit").exists())
                     self.assertNotIn("osc52", options)
                     self.assertIn('vim.opt.clipboard = "unnamedplus"', options)
-                    self.assertEqual(herdr["theme"]["name"], "catppuccin-latte")
-                    self.assertEqual(len(herdr["keys"]["command"]), 9)
                     for path in desktop:
                         self.assertTrue((home / path).is_file(), path)
                     self.assertTrue(os.access(home / ".config/sketchybar/sketchybarrc", os.X_OK))
@@ -135,13 +132,7 @@ class SourceTests(unittest.TestCase):
                     self.assertEqual(orbit["database"]["path"], str(home / ".local/share/orbit/orbit-v2.db"))
                     self.assertEqual(orbit["waypoints"]["sequence"],
                                      ["refinement", "spike", "implementation", "review"])
-                    self.assertTrue(herdr["ui"]["confirm_close"])
-                    pr_command = next(item["command"] for item in herdr["keys"]["command"]
-                                      if item["key"] == "prefix+alt+p")
-                    self.assertIn("gh pr list", pr_command)
                     self.assertIn('require("vim.ui.clipboard.osc52")', options)
-                    self.assertNotIn("theme", herdr)
-                    self.assertEqual(len(herdr["keys"]["command"]), 10)
                     for path in desktop + (".config/kanata/config.kbd",):
                         self.assertFalse((home / path).exists(), path)
                     self.assertNotIn("terminal_sync", btop)

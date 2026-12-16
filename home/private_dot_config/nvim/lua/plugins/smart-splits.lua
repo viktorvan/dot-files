@@ -20,23 +20,9 @@ return {
     },
     opts = {
       move = {
-        -- Called at a Neovim edge when Rex did not move focus (outside Rex,
-        -- or at Rex's outer edge). Inside Herdr, hand off to Herdr's panes;
-        -- elsewhere, stop.
-        at_edge = function(ctx)
-          if vim.env.HERDR_ENV ~= "1" then return end
-          vim.system(
-            { "herdr", "pane", "focus", "--current", "--direction", ctx.direction },
-            { text = true },
-            function(result)
-              if result.code ~= 0 then
-                vim.schedule(function()
-                  vim.notify("Herdr navigation failed: " .. (result.stderr or ""), vim.log.levels.WARN)
-                end)
-              end
-            end
-          )
-        end,
+        -- Stop at a Neovim edge when Rex did not move focus (outside Rex,
+        -- or at Rex's outer edge).
+        at_edge = "stop",
       },
       log = { file = false },
       mux = {
