@@ -95,4 +95,26 @@ rex.action{
   end,
 }
 
+-- close_tab_confirm: ask in the command palette, then close the active tab.
+rex.action{
+  name = "close_tab_confirm",
+  title = "Close Tab (Confirm)…",
+  category = "Tabs",
+  run = function(ctx)
+    local answer = rex.ui.pick{
+      title = "Close this tab?",
+      items = {
+        { id = "close", title = "Close tab" },
+        { id = "cancel", title = "Cancel" },
+      },
+    }
+    if answer ~= "close" then return end
+    local _, err = rex.call("session.close_window", {
+      session_id = ctx.session_id,
+      undoable = true,
+    })
+    if err then error(err, 0) end
+  end,
+}
+
 return { block_cwd = block_cwd }

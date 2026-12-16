@@ -24,7 +24,7 @@ bind("c", "client.tab.new")
 bind("n", "client.tab.next")
 bind("p", "client.tab.previous")
 bind(",", "client.tab.rename")
-bind("shift+6", "client.tab.close") -- &
+bind("shift+6", "close_tab_confirm") -- & (asks first, see actions.lua)
 for i = 1, 9 do
   bind(tostring(i), "client.tab.goto", { index = i })
 end

@@ -1,7 +1,7 @@
 # monospace
 # https://usgraphics.com/products/berkeley-mono
 font-family = "Berkeley Mono Variable"
-font-variation = wght=600
+font-variation = wght=500
 font-variation = wdth=100
 font-family-bold = "Berkeley Mono Variable"
 font-variation-bold = wght=800

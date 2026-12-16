@@ -46,7 +46,11 @@ class SourceTests(unittest.TestCase):
         servers = config["mcp"]["servers"]
         self.assertEqual(servers["context7"]["headers"]["CONTEXT7_API_KEY"], "{env:CONTEXT7_API_KEY}")
         self.assertIn("ES_API_KEY", servers["elastic"]["command"])
-        cli = json.loads((ROOT / "home/private_dot_config/opencode/private_cli.json").read_text())
+        result = subprocess.run([str(CHEZMOI), "--source", str(ROOT), "execute-template"],
+                                input=(ROOT / "home/private_dot_config/opencode/private_cli.json.tmpl").read_text(),
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        cli = json.loads(result.stdout)
         self.assertEqual(cli["$schema"], "https://opencode.ai/v2/cli.json")
 
     def test_zsh_syntax(self):
@@ -91,11 +95,8 @@ class SourceTests(unittest.TestCase):
                 self.assertTrue(os.access(home / ".config/herdr/navigate.sh", os.X_OK))
                 self.assertFalse((home / ".tmux.conf").exists())
                 self.assertFalse((home / ".config/nvim/lua/plugins/vim-tmux-navigator.lua").exists())
-                navigation = (home / ".config/nvim/lua/config/herdr_navigation.lua").read_text()
-                for key in ("M-m", "M-n", "M-e", "M-i"):
-                    self.assertIn(f'"<{key}>"', navigation)
-                self.assertIn('require("config.herdr_navigation").setup()',
-                              (home / ".config/nvim/lua/config/keymaps.lua").read_text())
+                self.assertFalse((home / ".config/nvim/lua/config/herdr_navigation.lua").exists())
+                self.assertTrue((home / ".config/nvim/lua/plugins/smart-splits.lua").is_file())
                 desktop = (".aerospace.toml", ".Brewfile", ".skhdrc", ".config/ghostty/config",
                            ".config/karabiner/karabiner.json", ".config/sketchybar/sketchybarrc",
                            "developer/utils/hex-toggle-model.sh", "developer/utils/check-mac-setup.sh")
