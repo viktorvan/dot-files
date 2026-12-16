@@ -101,8 +101,8 @@
   },
   "plugins": [
     "./herdr-opencode",
-    "./herdr-subagent-panes",
+    "./herdr-subagent-panes"{{ if eq .chezmoi.os "linux" }},
     "/home/viktor/developer/oss/opencode-plugins/packages/pr-tracker/dist",
-    "/home/viktor/developer/oss/opencode-plugins/packages/session-recap/dist"
+    "/home/viktor/developer/oss/opencode-plugins/packages/session-recap/dist"{{ end }}
   ]
 }
