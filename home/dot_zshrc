@@ -206,3 +206,7 @@ if (( ${+commands[pbcopy]} )); then
   zle -N vi-yank _vi_yank_to_clipboard
   zle -N vi-yank-whole-line _vi_yank_whole_line_to_clipboard
 fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/viktor/.local/bin:$PATH"

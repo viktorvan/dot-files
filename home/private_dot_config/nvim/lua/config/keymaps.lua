@@ -102,4 +102,4 @@ vim.api.nvim_set_keymap("v", "<leader>zf", ":'<,'>ZkMatch<CR>", opts)
 vim.keymap.set({'n', 'x', 'o'}, 's', '<Plug>(leap)')
 vim.keymap.set('n',             'S', '<Plug>(leap-from-window)')
 
-require("config.herdr_navigation").setup()
+-- Colemak alt+m/n/e/i navigation across Neovim and Rex: lua/plugins/smart-splits.lua

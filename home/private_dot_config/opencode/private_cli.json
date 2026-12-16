@@ -99,5 +99,10 @@
   "prompt": {
     "paste": "full"
   },
-  "plugins": ["./herdr-opencode", "./herdr-subagent-panes"]
+  "plugins": [
+    "./herdr-opencode",
+    "./herdr-subagent-panes",
+    "/home/viktor/developer/oss/opencode-plugins/packages/pr-tracker/dist",
+    "/home/viktor/developer/oss/opencode-plugins/packages/session-recap/dist"
+  ]
 }

@@ -32,17 +32,12 @@ The user invokes this skill after the side issue and its plan are discussed and 
    - The full implementation plan: files, steps, and test targets.
    - Relevant findings and constraints from this conversation.
    - Scope limits: what is out of scope.
-2. Start the session in the root pane:
-   ```sh
-   herdr pane run '<root-pane-id>' "oc --prompt 'Read /tmp/side-quests/<ISSUE-ID>.md and implement <ISSUE-ID>. Use the implementation-defaults skill. The user approved the plan in the handoff file.'"
+2. Follow steps 5 and 6 of "Create or open" in the `worktrees` skill. Use this handoff prompt:
+   ```text
+   Read /tmp/side-quests/<ISSUE-ID>.md and implement <ISSUE-ID>. Use the implementation-defaults skill. The user approved the plan in the handoff file.
    ```
-3. Verify that the session started, then name it after the issue, for example `med-1234`:
-   ```sh
-   herdr agent wait '<root-pane-id>' --until working --timeout 60000
-   herdr agent rename '<root-pane-id>' '<agent-name>'
-   ```
-   The wait returns `agent_not_found` until Herdr detects OpenCode in the pane. If it does, wait 5 seconds and retry, for a maximum of 60 seconds. For other failures, stop and report the problem.
+   Name the agent after the issue, for example `med-1234`.
 
 ## 4. Report and return
 
-Report the issue ID, branch, checkout path, Herdr workspace ID, agent name, and handoff file path. Do not monitor the new session. Then continue the original task in this session.
+Report the issue ID, branch, checkout path, multiplexer, workspace or session ID, agent name, and handoff file path. Do not monitor the new session. Then continue the original task in this session.
