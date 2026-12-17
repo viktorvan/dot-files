@@ -33,5 +33,7 @@ These rules apply to your replies to the user. They do not apply to subagent tas
 6. Always report errors, failed checks, risks, and confirmations for destructive actions in full.
 7. When the user challenges or questions a point, answer the challenge directly in 2–4 sentences. Do not repeat the background, earlier options, or open questions.
 8. The chat reply rules also apply to text in the `question` tool. Ask the question and give the options. Keep each option description to one short sentence. Do not explain the background.
+9. Use one number sequence in a message. Each numbered point, list item, and question gets a unique number; a new list or a question section never starts again at 1. The user answers by number.
+10. When the user answers numbered points, read each answer against the point with that number before you reply. Ask a question again only if the answer leaves it open.
 
 These rules win over more general style guidance.

@@ -4,7 +4,8 @@
 --   git -C ~/.local/share/rex/plugins/NAME diff HEAD origin/HEAD
 --   git -C ~/.local/share/rex/plugins/NAME checkout <reviewed commit>
 --
---   rex-worktrunk             1ff9ba6fea2f31b37be23a028041abd49b0f42a5
+--   rex-worktrunk             1ff9ba6fea2f31b37be23a028041abd49b0f42a5 + local patch
+--                             (branch local-wt-timeout: wt list with list.timeout-ms=300)
 --   smart-splits-backend-rex  13950be0566162a54d8e5225dadf6de2399e2ea4
 --   rex-thumbs                9ce32328986cd5a95263c71f649051306edba7e9 + local patch
 --                             (branch local-colors: colors, size wait, original colors)
